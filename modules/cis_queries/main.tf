@@ -69,3 +69,15 @@ fields @timestamp, eventName, userIdentity.sessionContext.sessionIssuer.userName
 | sort @timestamp desc
 EOF
 }
+
+resource "aws_cloudwatch_query_definition" "cis_3_10" {
+  name = "CIS-Queries/CIS-3.10-SecurityGroupChanges"
+
+  log_group_names = [var.cloudtrail_log_group_name]
+
+  query_string = <<EOF
+fields @timestamp, eventName, userIdentity.sessionContext.sessionIssuer.userName, requestParameters.groupId
+| filter eventName in ["AuthorizeSecurityGroupIngress", "AuthorizeSecurityGroupEgress", "RevokeSecurityGroupIngress", "RevokeSecurityGroupEgress", "CreateSecurityGroup", "DeleteSecurityGroup"]
+| sort @timestamp desc
+EOF
+}
