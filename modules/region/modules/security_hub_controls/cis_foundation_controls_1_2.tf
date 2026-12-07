@@ -89,7 +89,7 @@ locals {
       standards_control_arn = "${local.cis_standard_controls_arn_path}/3.10"
       actions_enabled       = var.security_hub_config.cis_1_2_foundation_control_3_10_enabled || local.cis_foundation_control_3_10_custom_enabled ? true : false
       control_status        = var.security_hub_config.cis_1_2_foundation_control_3_10_enabled && !local.cis_foundation_control_3_10_custom_enabled ? "ENABLED" : "DISABLED"
-      pattern               = local.cis_foundation_control_3_10_custom_enabled ? var.security_hub_config.cis_1_2_foundation_control_3_10_custom_filter : "{($.eventName=AuthorizeSecurityGroupIngress) || ($.eventName=AuthorizeSecurityGroupEgress) || ($.eventName=RevokeSecurityGroupIngress) || ($.eventName=RevokeSecurityGroupEgress) || ($.eventName=CreateSecurityGroup) || ($.eventName=DeleteSecurityGroup)}"
+      pattern               = var.security_hub_config.cis_1_2_foundation_control_3_10_custom_filter != "" ? var.security_hub_config.cis_1_2_foundation_control_3_10_custom_filter : "{($.eventName=AuthorizeSecurityGroupIngress) || ($.eventName=AuthorizeSecurityGroupEgress) || ($.eventName=RevokeSecurityGroupIngress) || ($.eventName=RevokeSecurityGroupEgress) || ($.eventName=CreateSecurityGroup) || ($.eventName=DeleteSecurityGroup)}"
       alarm_description     = "aws config configuration changes count"
       alarm_threshold       = 1
     }
